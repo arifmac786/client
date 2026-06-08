@@ -1,0 +1,25 @@
+import React from 'react'
+
+function App() {
+
+let colors = {
+primary: "#3B82F6",
+primaryHover: "#60A5FA",
+background: "#0B1120",
+surface: "#1E293B",
+border: "#334155",
+text: "#F8FAFC",
+muted: "#94A3B8",
+success: "#22C55E",
+error: "#EF4444",
+}
+
+
+  return (
+    <div className='w-full h-screen bg-[#0B1120]'>
+     
+    </div>
+  )
+}
+
+export default App
