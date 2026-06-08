@@ -9,7 +9,7 @@ import { CiSearch } from "react-icons/ci";
 
 function Navbar() {
   return (
-    <div className='w-full sticky top-0 py-5 px-4  border-[#334155] flex items-center justify-between '>
+    <div className='w-full bg-[#0B1120] sticky top-0 py-5 px-4  border-[#334155] flex items-center justify-between '>
        <Logo/>
        <div className='flex items-center justify-center gap-2 w-1/3'>
           <div className="flex border px-3 bg-[#1E293B] border-[#334155] rounded-full  py-2 w-full  ">
