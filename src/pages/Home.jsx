@@ -1,8 +1,11 @@
 import React from 'react'
+import Container from '../components/Container'
 
 function Home() {
   return (
-    <div>Home</div>
+    <Container>
+        <div className="w-full ">dfsf</div>
+    </Container>
   )
 }
 

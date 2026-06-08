@@ -7,11 +7,11 @@ function Layout() {
   return (
     <>
     <Navbar/>
-    <div className="flex">
-        <aside>
+    <div className="flex w-full">
+        <aside className='w-1/6'>
              <Sidebar/>
         </aside>
-        <main>
+        <main className='flex-1'>
             <Outlet/>
         </main>
     </div>
