@@ -2,6 +2,8 @@ import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './Layout'
 import Home from './pages/Home'
+import Signup from './pages/Signup'
+import Login from './pages/Login'
 
 function App() {
 
@@ -24,6 +26,8 @@ error: "#EF4444",
          <Route path='' element={<Home/>}/>
 
       </Route>
+      <Route path="/signup" element = {<Signup/>}/>
+      <Route path="/login" element = {<Login/>}/>
     </Routes>
   )
 }
