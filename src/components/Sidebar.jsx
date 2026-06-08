@@ -84,7 +84,7 @@ function Sidebar() {
         },
     ]
   return (
-    <div className='fixed  p-4'>
+    <div className='fixed   p-4'>
         <div className="space-y-2 border-b border-[#334155] pb-2">
              {
                lists.map((list)=>(

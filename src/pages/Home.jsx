@@ -5,7 +5,7 @@ import { RiVerifiedBadgeFill } from "react-icons/ri";
 function Home() {
   return (
     <Container>
-        <div className="w-full grid space-y-6 grid-cols-4 gap-2 ">
+        <div className="w-full overflow-scroll grid space-y-6 grid-cols-1 sm:grid-cols-2  lg:grid-cols-3 gap-2 xl:grid-cols-4 ">
             <div className="">
                 <div className="w-full h-40 bg-blue-400 rounded"></div>
                 <h1 className='mt-2'>Javascript full cource for begginer (2025)</h1>

@@ -8,7 +8,7 @@ function Layout() {
     <>
     <Navbar/>
     <div className="flex w-full">
-        <aside className='w-1/6'>
+        <aside className=' md:w-1/4 lg:w-1/5 hidden md:block '>
              <Sidebar/>
         </aside>
         <main className='flex-1'>
