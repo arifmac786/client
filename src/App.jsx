@@ -1,12 +1,11 @@
-import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Layout from './Layout'
-import Home from './pages/Home'
-import Signup from './pages/Signup'
-import Login from './pages/Login'
+import { Route, Routes } from "react-router-dom"
+import Layout from "./Layout"
+import Signup from "./pages/Signup"
+import Login from "./pages/Login"
+import Home from "./pages/Home"
 
 function App() {
-
+ 
 let colors = {
 primary: "#3B82F6",
 primaryHover: "#60A5FA",
@@ -23,7 +22,12 @@ error: "#EF4444",
   return (
     <Routes>
       <Route path='/' element  = {<Layout/>}>
-         <Route path='' element={<Home/>}/>
+         <Route path='' element={
+          
+            <Home/>
+         
+          }/>
+         
 
       </Route>
       <Route path="/signup" element = {<Signup/>}/>
