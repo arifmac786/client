@@ -19,7 +19,10 @@ export const authApi = baseApi.injectEndpoints({
         }),
         getCurrentUser:builder.query({
             query:()=>"/users/current-user",
-            providesTags:["Auth"]
+            providesTags:["Auth"],
+            keepUnusedDataFor: 300,
+            refetchOnFocus: true,
+            refetchOnReconnect: true,
         }),
         logout:builder.mutation({
             query:()=>({

@@ -1,27 +1,48 @@
-import React, { useEffect } from 'react'
-import { useGetCurrentUserQuery } from '../features/auth/authApi'
-import { useDispatch } from 'react-redux'
-import { clearUser, setUser } from '../features/auth/authSlice'
+import { useEffect } from "react";
 
-function useAuthBootstrap() {
-     const dispatch = useDispatch()
-     const {data,isSuccess,isError,isLoading} = useGetCurrentUserQuery()
+import { useDispatch, useSelector } from "react-redux";
 
-  useEffect(()=>{
-    if(isSuccess && data){
-        dispatch(setUser(data.data))
+import {
+  useGetCurrentUserQuery,
+} from "../features/auth/authApi";
+
+import {
+  setUser,
+  clearUser,
+} from "../features/auth/authSlice";
+
+const useAuthBootstrap = () => {
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth.user);
+
+  const {
+    data,
+    isSuccess,
+    isError,
+    isLoading,
+  } = useGetCurrentUserQuery();
+
+  useEffect(() => {
+    if (isSuccess && data?.data) {
+      dispatch(
+        setUser(data.data)
+      );
     }
-  },[isSuccess,dispatch])
+  }, [
+    isSuccess,
+    data,
+    dispatch,
+  ]);
 
-  useEffect(()=>{
-    if(isError){
-        dispatch(clearUser())
+  useEffect(() => {
+    if (isError) {
+      dispatch(clearUser());
     }
-  },[isError,dispatch])
+  }, [isError, dispatch]);
 
   return {
-    isLoading
-  }
-}
+    isLoading: isLoading || (isSuccess && data?.data && !user),
+  };
+};
 
-export default useAuthBootstrap
+export default useAuthBootstrap;

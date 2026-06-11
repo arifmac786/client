@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux'
 import { authApi, useLoginMutation } from '../features/auth/authApi'
 import toast from "react-hot-toast"
 import { setUser } from '../features/auth/authSlice'
+import useAuth from '../hooks/useAuth'
 
 
 function Login() {
@@ -12,6 +13,8 @@ function Login() {
     const [password,setPassword] = useState('')
     const dispatch = useDispatch()
     const navigate = useNavigate()
+
+    
 
 
 
@@ -23,7 +26,6 @@ function Login() {
        try {
 
          const response =await login({email,password}).unwrap()
-         console.log(response.data)
          toast.success(response?.message)
 
          setEmail('')

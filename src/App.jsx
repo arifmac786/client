@@ -4,6 +4,9 @@ import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import Home from "./pages/Home"
 import useAuthBootstrap from "./hooks/useAuthBootstrap"
+import ProtectedRoute from "./routes/ProtectedRoute"
+import PublicRoute from "./routes/PublicRoute"
+import Profile from "./pages/Profile"
  
 function App() {
 
@@ -31,17 +34,24 @@ error: "#EF4444",
 
   return (
     <Routes>
-      <Route path='/' element  = {<Layout/>}>
+      <Route path='/' element={<ProtectedRoute><Layout/></ProtectedRoute>}>
          <Route path='' element={
-          
             <Home/>
-         
           }/>
-         
-
       </Route>
-      <Route path="/signup" element = {<Signup/>}/>
-      <Route path="/login" element = {<Login/>}/>
+      <Route  path =  "/profile" element = {<ProtectedRoute>
+        <Profile/>
+      </ProtectedRoute>}/>
+      <Route path="/signup" element = {
+        // <PublicRoute>
+          <Signup/>
+        // {/* </PublicRoute> */}
+        }/>
+      <Route path="/login" element = {
+        // <PublicRoute>
+          <Login/>
+        // </PublicRoute>
+        }/>
     </Routes>
   )
 }

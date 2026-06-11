@@ -1,13 +1,14 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
+import { useSelector } from "react-redux";
 
-function useAuth() {
-   const user = useSelector(state=>state.auth.user)
+const useAuth = () => {
+  const user = useSelector(
+    (state) => state.auth.user
+  );
 
-   return {
+  return {
     user,
-    isAuthenticated:!!user
-   }
-}
+    isAuthenticated: !!user,
+  };
+};
 
-export default useAuth
+export default useAuth;
