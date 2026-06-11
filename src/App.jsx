@@ -3,8 +3,11 @@ import Layout from "./Layout"
 import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import Home from "./pages/Home"
+import { useGetCurrentUserQuery } from "./features/auth/authApi"
 
 function App() {
+
+  useGetCurrentUserQuery()
  
 let colors = {
 primary: "#3B82F6",
