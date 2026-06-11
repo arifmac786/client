@@ -3,12 +3,19 @@ import Layout from "./Layout"
 import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import Home from "./pages/Home"
-import { useGetCurrentUserQuery } from "./features/auth/authApi"
-
+import useAuthBootstrap from "./hooks/useAuthBootstrap"
+ 
 function App() {
 
-  useGetCurrentUserQuery()
- 
+  const {isLoading} = useAuthBootstrap()
+
+  if(isLoading){
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center ">Loading...</div>
+    )
+  }
+
+  
 let colors = {
 primary: "#3B82F6",
 primaryHover: "#60A5FA",

@@ -1,6 +1,5 @@
 import { baseApi } from "../baseApi";
 
-
 export const authApi = baseApi.injectEndpoints({
     endpoints:(builder)=>({
         signup:builder.mutation({
@@ -37,3 +36,5 @@ export const {
     useGetCurrentUserQuery,
     useLogoutMutation
   } = authApi
+
+console.log(authApi.endpoints)

@@ -1,16 +1,40 @@
 import React, { useState } from 'react'
 import Logo from '../components/Logo'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { authApi, useLoginMutation } from '../features/auth/authApi'
+import toast from "react-hot-toast"
+import { setUser } from '../features/auth/authSlice'
+
 
 function Login() {
     const [email,setEmail] = useState('')
     const [password,setPassword] = useState('')
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
 
-    const handleSubmit = (e)=>{
+
+
+   const [login,{isLoading}] =  useLoginMutation()
+
+ 
+    const handleSubmit =async (e)=>{
        e.preventDefault()
-       console.log('====================================');
-       console.log(email,password);
-       console.log('====================================');
+       try {
+
+         const response =await login({email,password}).unwrap()
+         console.log(response.data)
+         toast.success(response?.message)
+
+         setEmail('')
+         setPassword('')
+
+         navigate("/")
+            
+       } catch (error) {
+          console.log(error)
+          toast.error(error?.data?.message)
+       }
     }
 
   return (
@@ -44,7 +68,7 @@ function Login() {
           />
 
          </div>
-         <button type='submit' className='w-full p-2 bg-[#3B82F6] cursor-pointer rounded mt-8'>Login</button>
+         <button type='submit' className='w-full p-2 bg-[#3B82F6] cursor-pointer rounded mt-8'>{isLoading ? "•••" : "Login"}</button>
         </form>
         <p className='text-center mt-1'>Create new account? <Link className='text-[#3B82F6]' to="/signup">Signup</Link></p>
 
