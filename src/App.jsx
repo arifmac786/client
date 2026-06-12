@@ -9,10 +9,13 @@ import PublicRoute from "./routes/PublicRoute"
 import Profile from "./pages/Profile"
  
 function App() {
+ 
+  const {isLoading } = useAuthBootstrap()
+  console.log(isLoading)
 
-  const {isLoading} = useAuthBootstrap()
 
-  if(isLoading){
+
+  if(isLoading ){
     return (
       <div className="min-h-screen w-full flex items-center justify-center ">Loading...</div>
     )
@@ -36,21 +39,21 @@ error: "#EF4444",
     <Routes>
       <Route path='/' element={<ProtectedRoute><Layout/></ProtectedRoute>}>
          <Route path='' element={
-            <Home/>
+             <Home/>
           }/>
       </Route>
       <Route  path =  "/profile" element = {<ProtectedRoute>
         <Profile/>
       </ProtectedRoute>}/>
       <Route path="/signup" element = {
-        // <PublicRoute>
+        <PublicRoute>
           <Signup/>
-        // {/* </PublicRoute> */}
+         </PublicRoute>
         }/>
       <Route path="/login" element = {
-        // <PublicRoute>
+        <PublicRoute>
           <Login/>
-        // </PublicRoute>
+         </PublicRoute>
         }/>
     </Routes>
   )

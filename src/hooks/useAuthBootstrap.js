@@ -1,11 +1,8 @@
 import { useEffect } from "react";
-
 import { useDispatch, useSelector } from "react-redux";
-
 import {
   useGetCurrentUserQuery,
 } from "../features/auth/authApi";
-
 import {
   setUser,
   clearUser,
@@ -13,13 +10,13 @@ import {
 
 const useAuthBootstrap = () => {
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.auth.user);
-
+ 
   const {
     data,
     isSuccess,
     isError,
     isLoading,
+    isFetching
   } = useGetCurrentUserQuery();
 
   useEffect(() => {
@@ -41,8 +38,8 @@ const useAuthBootstrap = () => {
   }, [isError, dispatch]);
 
   return {
-    isLoading: isLoading || (isSuccess && data?.data && !user),
-  };
+    isLoading , isFetching
+   };
 };
 
 export default useAuthBootstrap;

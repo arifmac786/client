@@ -70,6 +70,7 @@ function Login() {
           />
 
          </div>
+         <Link to = "/">GO</Link>
          <button type='submit' className='w-full p-2 bg-[#3B82F6] cursor-pointer rounded mt-8'>{isLoading ? "•••" : "Login"}</button>
         </form>
         <p className='text-center mt-1'>Create new account? <Link className='text-[#3B82F6]' to="/signup">Signup</Link></p>

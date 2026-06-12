@@ -1,16 +1,35 @@
 import React, { useState } from 'react'
 import Logo from '../components/Logo'
 import { Link } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { useLoginMutation, useLogoutMutation, useSignupMutation } from '../features/auth/authApi'
+import toast from "react-hot-toast"
 
 function Signup() {
   const [fullname,setFullname] = useState('')
   const [email,setEmail] = useState('')
   const [username,setUsername] = useState('')
   const [password,setPassword] = useState('')
+  const navigate = useDispatch()
+  const [signup,{isLoading:signupLoading}] = useSignupMutation()
+  const [login , {isLoading:loginLoading}] = useLoginMutation()
 
-  const handleSubmit = (e)=>{
+  const loader = signupLoading || loginLoading
+
+
+  const handleSubmit =async (e)=>{
     e.preventDefault()
-    console.log(fullname,"\n",email,"\n",username,"\n",password)
+   try {
+    const response = await signup({fullname,email,username,password}).unwrap()
+    if(response?.success){
+       const loginResponse = await login({email,password}).unwrap()
+       console.log(loginResponse)
+    }
+     toast.success(response?.message)
+     console.log(response)
+   } catch (error) {
+      toast.error(error?.data?.message)
+   }
   }
 
   return (
@@ -60,7 +79,7 @@ function Signup() {
           />
 
          </div>
-         <button type='submit' className='w-full p-2 bg-[#3B82F6] cursor-pointer rounded mt-8'>Register</button>
+         <button type='submit' className='w-full p-2 bg-[#3B82F6] cursor-pointer rounded mt-8'>{loader ? "•••" : "Register"}</button>
         </form>
         <p className='text-center mt-1'>Already have an account? <Link className='text-[#3B82F6]' to="/login">Login</Link></p>
 

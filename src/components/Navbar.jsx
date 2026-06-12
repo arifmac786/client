@@ -5,9 +5,38 @@ import { FiUpload } from "react-icons/fi";
 import { IoIosNotifications } from "react-icons/io";
 import { FaUserAlt } from "react-icons/fa";
 import { CiMenuBurger, CiMenuFries, CiSearch } from "react-icons/ci";
+import { BiLogOut } from 'react-icons/bi';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { useLogoutMutation } from '../features/auth/authApi';
+import toast from 'react-hot-toast'
+import { clearUser } from '../features/auth/authSlice';
+import useAuth from '../hooks/useAuth';
 
 
 function Navbar() {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const [logout ] = useLogoutMutation()
+  const {user} = useAuth()
+    console.log(user.fullname[0].toUpperCase())
+    console.log(String.prototype)
+
+  const handleLogout = async (e)=>{
+     e.preventDefault()
+     try {
+      const isOk = window.confirm("Are you sure for logout ?")
+      if(isOk){
+       const response = await logout().unwrap()
+       toast.success(response?.message)
+       dispatch(clearUser())
+       navigate("/login")
+      }
+       
+     } catch (error) {
+        toast.error(error?.data?.message)
+     }
+  }
   return (
     <div className='w-full bg-[#0B1120] sticky top-0 py-5 px-4  border-[#334155] flex items-center justify-between '>
        <div className="flex gap-3 items-center ">
@@ -37,9 +66,10 @@ function Navbar() {
                 <IoIosNotifications size={27}/>
                 <span className='absolute -top-2 bg-red-500 rounded-full p-1 text-sm w-[20px] h-[20px] text-center flex items-center justify-center left-3'>1</span>
             </div>
-            <div className="bg-[#334155] cursor-pointer p-2 rounded-full">
-                <FaUserAlt/>
+            <div className="bg-[#334155] cursor-pointer p-1 w-10 h-10 flex items-center justify-center text-blue-500 bg-yellow-200 text-xl rounded-full">
+                {user?.fullname ? `${user.fullname[0].toUpperCase()} `:<FaUserAlt/>}
             </div>
+            <div className=" cursor-pointer" onClick={handleLogout}><BiLogOut size={25} color='red'/></div>
        </div>
         
     </div>

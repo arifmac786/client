@@ -3,16 +3,17 @@ import { createSlice } from "@reduxjs/toolkit";
 const authSlice = createSlice({
     name:"auth",
     initialState:{
-        user:null
-    },
+        user:null,
+     },
     reducers:{
         setUser:(state,action)=>{
             state.user = action.payload
+            state.isAuthenticated = true
 
         },
         clearUser:(state)=>{
             state.user = null
-        }
+         }
     }
 })
 
