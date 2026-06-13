@@ -7,6 +7,6 @@ export const baseApi = createApi({
         baseUrl:"http://localhost:5000/api/v1",
         credentials:"include"
     }),
-    tagTypes:["Auth"],
+    tagTypes:["Auth","Video"],
     endpoints:()=>({})
 })

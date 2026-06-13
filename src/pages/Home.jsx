@@ -1,28 +1,46 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Container from '../components/Container'
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import VideoCard from '../components/VideoCard';
 import useAuth from '../hooks/useAuth';
+import { useGetAllVideosQuery } from '../features/videos/videoApi';
+import {timeAgo} from "../utils/timeAgo"
 
 function Home() {
- 
-  return (
+     const {data,isLoading,isFetching,isError} = useGetAllVideosQuery()
+     const [videos,setVideos] = useState([])
+
+     console.log("j",videos)
+     if(isLoading || isFetching){
+      return (
+        <p>Loading...</p>
+      )
+     }
+
+     console.log(timeAgo(data.data.docs[0].createdAt))
+     useEffect(()=>{
+     if(data.data.docs){
+        setVideos(data?.data?.docs)
+     }
+     },[data])
+
+     console.log("Videos",data.data.docs);
+     
+     return (
     <Container>
         <div className="w-full overflow-scroll grid space-y-6 grid-cols-1 sm:grid-cols-2  lg:grid-cols-3 gap-2 xl:grid-cols-4 ">
 
+       {videos?.map((video)=>(
         <VideoCard
-          title = "How to Earn money with coding"
-          views = "1.2M"
-          dateAgo = "2 years"
-          channel="hitesh choudhary"
+          key={video._id}
+          thumbnail={video.thumbnail}
+          title = {video.title}
+          views = {video.views}
+          dateAgo = {video.createdAt}
+          channel={video.ownerDetails.username}
         />
-        <VideoCard
-          title = "How to Earn money with coding"
-          views = "1.2M"
-          dateAgo = "2 years"
-          channel="hitesh choudhary"
-          thumbnail = ""
-        />
+       ))}
+        
 
            
             
