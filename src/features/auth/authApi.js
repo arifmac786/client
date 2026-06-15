@@ -40,4 +40,3 @@ export const {
     useLogoutMutation
   } = authApi
 
-console.log(authApi.endpoints)

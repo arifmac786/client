@@ -7,11 +7,12 @@ import useAuthBootstrap from "./hooks/useAuthBootstrap"
 import ProtectedRoute from "./routes/ProtectedRoute"
 import PublicRoute from "./routes/PublicRoute"
 import Profile from "./pages/Profile"
+import Watch from "./pages/Watch"
  
 function App() {
  
   const {isLoading } = useAuthBootstrap()
-  console.log(isLoading)
+
 
 
 
@@ -41,10 +42,11 @@ error: "#EF4444",
          <Route path='' element={
              <Home/>
           }/>
+           <Route  path =  "/watch/:videoId" element = {
+        <Watch/>
+     }/>
       </Route>
-      <Route  path =  "/profile" element = {<ProtectedRoute>
-        <Profile/>
-      </ProtectedRoute>}/>
+     
       <Route path="/signup" element = {
         <PublicRoute>
           <Signup/>

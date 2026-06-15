@@ -16,7 +16,7 @@ export function timeAgo(date){
 
     const hours = Math.floor(minutes / 60)
 
-    if(hours < 60){
+    if(hours < 24){
         return `${hours} hour${hours > 1 ? "s" : ""} ago`
     }
 

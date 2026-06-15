@@ -12,15 +12,18 @@ import { useLogoutMutation } from '../features/auth/authApi';
 import toast from 'react-hot-toast'
 import { clearUser } from '../features/auth/authSlice';
 import useAuth from '../hooks/useAuth';
+import { baseApi } from '../features/baseApi';
 
 
-function Navbar() {
+function Navbar({toggleSidebar}) {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const [logout ] = useLogoutMutation()
   const {user} = useAuth()
-    console.log(user.fullname[0].toUpperCase())
-    console.log(String.prototype)
+
+
+
+
 
   const handleLogout = async (e)=>{
      e.preventDefault()
@@ -30,6 +33,7 @@ function Navbar() {
        const response = await logout().unwrap()
        toast.success(response?.message)
        dispatch(clearUser())
+       dispatch(baseApi.util.resetApiState())
        navigate("/login")
       }
        
@@ -39,8 +43,8 @@ function Navbar() {
   }
   return (
     <div className='w-full bg-[#0B1120] sticky top-0 py-5 px-4  border-[#334155] flex items-center justify-between '>
-       <div className="flex gap-3 items-center ">
-         <CiMenuBurger size={25} className='cursor-pointer md:hidden '/>
+       <div className="flex gap-3 items-center gap-4 ml-4 ">
+         <CiMenuBurger size={30} className='cursor-pointer ' onClick={()=>toggleSidebar()}/>
 
        <Logo/>
        </div>

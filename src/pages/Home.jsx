@@ -9,7 +9,11 @@ import {timeAgo} from "../utils/timeAgo"
 function Home() {
      const {data,isLoading,isFetching,isError} = useGetAllVideosQuery()
      const [videos,setVideos] = useState([])
-
+      useEffect(()=>{
+        if(data?.data?.docs){
+            setVideos(data?.data?.docs)
+        }
+        },[data])
      console.log("j",videos)
      if(isLoading || isFetching){
       return (
@@ -17,14 +21,10 @@ function Home() {
       )
      }
 
-     console.log(timeAgo(data.data.docs[0].createdAt))
-     useEffect(()=>{
-     if(data.data.docs){
-        setVideos(data?.data?.docs)
-     }
-     },[data])
+    //  console.log(timeAgo(data.data.docs[0].createdAt))
+     
 
-     console.log("Videos",data.data.docs);
+    //  console.log("Videos",data.data.docs);
      
      return (
     <Container>
@@ -33,6 +33,7 @@ function Home() {
        {videos?.map((video)=>(
         <VideoCard
           key={video._id}
+          videoId={video._id}
           thumbnail={video.thumbnail}
           title = {video.title}
           views = {video.views}

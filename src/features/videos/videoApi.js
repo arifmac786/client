@@ -7,10 +7,28 @@ export const videoApi = baseApi.injectEndpoints({
             query:()=>"/videos",
             providesTags:["Video"]
         }),
+        getVideoById:builder.query({
+            query:(videoId)=>({
+                url:`/videos/${videoId}`
+            }),
+             providesTags: (result, error, videoId) => [
+                    { type: "Subscription", id: videoId },
+                    {type:"Like"}
+                ]
+
+        }),
+        incrementViews:builder.mutation({
+            query:(videoId)=>({
+                url:`/videos/${videoId}/views`,
+                method:"POST"
+            })
+        })
 
     })
 })
 
 export const {
-    useGetAllVideosQuery
+    useIncrementViewsMutation,
+    useGetAllVideosQuery,
+    useGetVideoByIdQuery
 } = videoApi
