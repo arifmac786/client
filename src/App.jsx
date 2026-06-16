@@ -8,6 +8,7 @@ import ProtectedRoute from "./routes/ProtectedRoute"
 import PublicRoute from "./routes/PublicRoute"
 import Profile from "./pages/Profile"
 import Watch from "./pages/Watch"
+import Upload from "./pages/Upload"
  
 function App() {
  
@@ -39,12 +40,9 @@ error: "#EF4444",
   return (
     <Routes>
       <Route path='/' element={<ProtectedRoute><Layout/></ProtectedRoute>}>
-         <Route path='' element={
-             <Home/>
-          }/>
-           <Route  path =  "/watch/:videoId" element = {
-        <Watch/>
-     }/>
+         <Route path='' element={<Home/>}/>
+         <Route  path =  "/watch/:videoId" element = {<Watch/>}/>
+         <Route path = "/upload" element = {<Upload/>} />
       </Route>
      
       <Route path="/signup" element = {

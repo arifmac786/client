@@ -22,12 +22,21 @@ export const videoApi = baseApi.injectEndpoints({
                 url:`/videos/${videoId}/views`,
                 method:"POST"
             })
+        }),
+        publishAVideo:builder.mutation({
+            query:(formData)=>({
+                url:"/videos",
+                method:"POST",
+                body:formData
+            }),
+            invalidatesTags:["Video"]
         })
 
     })
 })
 
 export const {
+    usePublishAVideoMutation,
     useIncrementViewsMutation,
     useGetAllVideosQuery,
     useGetVideoByIdQuery
