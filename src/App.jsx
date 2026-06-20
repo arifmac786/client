@@ -9,6 +9,8 @@ import PublicRoute from "./routes/PublicRoute"
 import Profile from "./pages/Profile"
 import Watch from "./pages/Watch"
 import Upload from "./pages/Upload"
+import Skeleton from "./components/Skeleton"
+import Channel from "./pages/Channel"
  
 function App() {
  
@@ -28,7 +30,7 @@ let colors = {
 primary: "#3B82F6",
 primaryHover: "#60A5FA",
 background: "#0B1120",
-surface: "#1E293B",
+surface: "#1e293b",
 border: "#334155",
 text: "#F8FAFC",
 muted: "#94A3B8",
@@ -43,6 +45,7 @@ error: "#EF4444",
          <Route path='' element={<Home/>}/>
          <Route  path =  "/watch/:videoId" element = {<Watch/>}/>
          <Route path = "/upload" element = {<Upload/>} />
+         <Route path = "/channel/:username" element = {<Channel/>} />
       </Route>
      
       <Route path="/signup" element = {

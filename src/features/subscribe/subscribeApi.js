@@ -8,6 +8,7 @@ export const subscribeApi = baseApi.injectEndpoints({
                 url:`/subscription/${channelId}`,
                 method:"POST"
             }),
+            invalidatesTags:["Channel"]
             
          }),
 

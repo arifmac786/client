@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Logo from './Logo'
 import Swal from 'sweetalert2';
 import { MdMic } from "react-icons/md";
@@ -14,13 +14,14 @@ import toast from 'react-hot-toast'
 import { clearUser } from '../features/auth/authSlice';
 import useAuth from '../hooks/useAuth';
 import { baseApi } from '../features/baseApi';
-
+ 
 
 function Navbar({toggleSidebar}) {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const [logout ] = useLogoutMutation()
   const {user} = useAuth()
+  // const  [toggleUserProfile, setYoggleUserProfile] = useState(false)
 
 
 
@@ -83,7 +84,10 @@ const handleLogout = async (e) => {
                 {user?.fullname ? <div>{user.fullname[0].toUpperCase()} </div>:<FaUserAlt/>}
             </div>
             <div className=" cursor-pointer hidden sm:block" onClick={handleLogout}><BiLogOut size={25} color='red' className='hidden sm:block'/></div>
+
        </div>
+
+       
         
     </div>
   )

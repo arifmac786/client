@@ -29,6 +29,13 @@ export const authApi = baseApi.injectEndpoints({
                 url:"/users/logout",
                 method:"PATCH"
             })
+        }),
+        getChannelProfile:builder.query({
+            query:(username)=>({
+                url:`/users/c/${username}`,
+                method:"GET"
+            }),
+            providesTags:["Channel"]
         })
     })
 })
@@ -37,6 +44,7 @@ export const {
     useSignupMutation,
     useLoginMutation,
     useGetCurrentUserQuery,
-    useLogoutMutation
+    useLogoutMutation,
+    useGetChannelProfileQuery
   } = authApi
 

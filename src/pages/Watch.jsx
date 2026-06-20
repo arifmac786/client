@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { NavLink, useParams } from 'react-router-dom'
+import { Link, NavLink, useParams } from 'react-router-dom'
 import { useGetVideoByIdQuery, useIncrementViewsMutation } from '../features/videos/videoApi'
 import { timeAgo } from '../utils/timeAgo';
 import { useToggleSubscribeMutation } from '../features/subscribe/subscribeApi';
@@ -65,8 +65,8 @@ function Watch() {
                 <span>{timeAgo(data?.data?.createdAt)}</span>
             </div>
             <div className="flex  mt-4 items-center justify-between ">
-                <div className="flex  gap-4 md:gap-4 items-center">
-                    <div className="w-10 p-4 bg-blue-200 text-yellow-800 text-lg font-bold h-10 border flex items-center justify-center rounded-full">{data?.data?.ownerDetails?.username[0].toUpperCase()}</div>
+                <div className="flex   gap-4 md:gap-4 items-center">
+                    <Link to = {`/channel/${data?.data?.ownerDetails?.username}`} className="w-10 p-4 bg-blue-200 text-yellow-800 text-lg font-bold h-10 border flex items-center justify-center rounded-full " >{data?.data?.ownerDetails?.username[0].toUpperCase()}</Link>
                     <div className="w-full  px-2 ">
                     <div className="">
                         <div className="">{data?.data?.ownerDetails?.username}</div>

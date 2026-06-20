@@ -5,6 +5,9 @@ import VideoCard from '../components/VideoCard';
 import useAuth from '../hooks/useAuth';
 import { useGetAllVideosQuery } from '../features/videos/videoApi';
 import {timeAgo} from "../utils/timeAgo"
+import VideoCardSkeleton from '../components/VideoCardSkeleton';
+import { Link } from 'react-router-dom';
+import Skeleton from '../components/Skeleton';
 
 function Home() {
      const {data,isLoading,isFetching,isError} = useGetAllVideosQuery()
@@ -17,7 +20,7 @@ function Home() {
      console.log("j",videos)
      if(isLoading || isFetching){
       return (
-        <p>Loading...</p>
+        <Skeleton/>
       )
      }
 
@@ -41,6 +44,8 @@ function Home() {
           channel={video.ownerDetails.username}
         />
        ))}
+
+
         
 
            
